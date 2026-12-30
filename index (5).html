@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070a">
+<title>HAND WARS 🏏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="home" class="screen" hidden>
+    <header class="brand">
+      <div class="crest">🏏</div>
+      <h1>HAND WARS</h1>
+      <p>Royal hand cricket, live 1 v 1</p>
+    </header>
+    <div class="card">
+      <label for="name">Your name</label>
+      <input id="name" maxlength="16" autocomplete="nickname" placeholder="Enter your name">
+      <button id="createBtn" class="btn gold">Create match</button>
+      <div class="or"><span>or join a friend</span></div>
+      <div class="row">
+        <input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ROOM CODE" aria-label="Room code">
+        <button id="joinBtn" class="btn">Join</button>
+      </div>
+    </div>
+    <details class="card">
+      <summary>How to play</summary>
+      <ol>
+        <li>A coin toss decides who bats first.</li>
+        <li>Both secretly pick a hand sign.</li>
+        <li>Same sign: the batter is OUT.</li>
+        <li>Different signs: the batter scores their sign's points.</li>
+        <li>Then swap. Beat the first score to win.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="lobby" class="screen" hidden>
+    <div class="card center">
+      <p class="eyebrow">Room code</p>
+      <div id="roomCode" class="code"></div>
+      <button id="shareBtn" class="btn gold">Invite a friend</button>
+      <p class="waiting">Waiting for your opponent<span class="dots"></span></p>
+      <button id="cancelBtn" class="btn ghost">Cancel</button>
+    </div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <div class="topbar">
+      <span id="inningsLabel" class="eyebrow"></span>
+      <button id="leaveBtn" class="link">Forfeit</button>
+    </div>
+    <div class="scoreboard">
+      <div class="side" id="meSide"><span class="pname" id="meName"></span><strong id="meScore">0</strong><em id="meRole"></em></div>
+      <span class="vs">VS</span>
+      <div class="side" id="oppSide"><span class="pname" id="oppName"></span><strong id="oppScore">0</strong><em id="oppRole"></em></div>
+    </div>
+    <div id="target" class="target"></div>
+    <div class="arena" id="arena">
+      <div class="hand" id="myHand">✊</div>
+      <div class="hand flip" id="oppHand">✊</div>
+      <div id="verdict" class="verdict" aria-live="assertive"></div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <button id="claimBtn" class="btn ghost" hidden>Opponent gone? Claim win</button>
+    <div id="signs" class="signs"></div>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <div class="card center">
+      <div class="trophy" id="trophy">🏆</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <div id="finalScore" class="final"></div>
+      <button id="homeBtn" class="btn gold">Play again</button>
+    </div>
+  </section>
+
+  <section id="setup" class="screen" hidden>
+    <div class="card center">
+      <h2>Setup needed</h2>
+      <p id="setupText">Add your Supabase URL and publishable key to config.js. README.md has the steps.</p>
+    </div>
+  </section>
+</main>
+<div id="toast" role="alert"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
