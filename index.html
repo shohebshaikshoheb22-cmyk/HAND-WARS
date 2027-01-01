@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -16,18 +17,26 @@
     <header class="brand">
       <div class="crest">🏏</div>
       <h1>HAND WARS</h1>
-      <p>Royal hand cricket, live 1 v 1</p>
+      <p>Royal hand cricket — challenge the world</p>
     </header>
+
     <div class="card">
       <label for="name">Your name</label>
       <input id="name" maxlength="16" autocomplete="nickname" placeholder="Enter your name">
-      <button id="createBtn" class="btn gold">Create match</button>
+
+      <button id="aiBtn" class="btn gold">⚔️ Play vs Computer</button>
+
+      <div class="or"><span>online multiplayer</span></div>
+
+      <button id="createBtn" class="btn">Create match</button>
+
       <div class="or"><span>or join a friend</span></div>
       <div class="row">
         <input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ROOM CODE" aria-label="Room code">
         <button id="joinBtn" class="btn">Join</button>
       </div>
     </div>
+
     <details class="card">
       <summary>How to play</summary>
       <ol>
@@ -56,9 +65,17 @@
       <button id="leaveBtn" class="link">Forfeit</button>
     </div>
     <div class="scoreboard">
-      <div class="side" id="meSide"><span class="pname" id="meName"></span><strong id="meScore">0</strong><em id="meRole"></em></div>
+      <div class="side" id="meSide">
+        <span class="pname" id="meName"></span>
+        <strong id="meScore">0</strong>
+        <em id="meRole"></em>
+      </div>
       <span class="vs">VS</span>
-      <div class="side" id="oppSide"><span class="pname" id="oppName"></span><strong id="oppScore">0</strong><em id="oppRole"></em></div>
+      <div class="side" id="oppSide">
+        <span class="pname" id="oppName"></span>
+        <strong id="oppScore">0</strong>
+        <em id="oppRole"></em>
+      </div>
     </div>
     <div id="target" class="target"></div>
     <div class="arena" id="arena">
@@ -87,6 +104,7 @@
       <p id="setupText">Add your Supabase URL and publishable key to config.js. README.md has the steps.</p>
     </div>
   </section>
+
 </main>
 <div id="toast" role="alert"></div>
 <div id="confetti" aria-hidden="true"></div>
