@@ -46,7 +46,6 @@
   // ---------- AI MODE ----------
   async function startAI() {
     const name = playerName();
-
     if (!db) throw new Error('Game database is not connected.');
 
     const { data: signs, error } = await db
@@ -68,16 +67,10 @@
     const userBatsFirst = Math.random() < 0.5;
 
     aiMatch = {
-      name,
-      signs,
-      innings: 1,
-      ball: 1,
+      name, signs, innings: 1, ball: 1,
       userBatting: userBatsFirst,
-      userScore: 0,
-      computerScore: 0,
-      firstScore: 0,
-      target: null,
-      finished: false
+      userScore: 0, computerScore: 0,
+      firstScore: 0, target: null, finished: false
     };
 
     resetArena();
@@ -107,15 +100,11 @@
     const m = aiMatch;
     if (!m) return;
 
-    $('inningsLabel').textContent =
-      `AI MATCH · Innings ${m.innings} · Ball ${m.ball}`;
-
+    $('inningsLabel').textContent = `AI MATCH · Innings ${m.innings} · Ball ${m.ball}`;
     $('meName').textContent = m.name + ' (you)';
     $('oppName').textContent = 'Computer 🤖';
-
     $('meScore').textContent = m.userScore;
     $('oppScore').textContent = m.computerScore;
-
     $('meRole').textContent = m.userBatting ? '🏏 Batting' : '🔴 Bowling';
     $('oppRole').textContent = m.userBatting ? '🔴 Bowling' : '🏏 Batting';
 
@@ -123,15 +112,11 @@
     $('oppSide').classList.toggle('batting', !m.userBatting);
 
     const battingScore = m.userBatting ? m.userScore : m.computerScore;
-
     $('target').textContent = m.target
       ? `Target ${m.target} · ${Math.max(0, m.target - battingScore)} more needed`
       : 'First innings';
 
-    $('status').textContent = m.finished
-      ? 'Match finished'
-      : 'Choose your hand sign!';
-
+    $('status').textContent = m.finished ? 'Match finished' : 'Choose your hand sign!';
     $('claimBtn').hidden = true;
 
     document.querySelectorAll('.sign').forEach(b => {
@@ -159,8 +144,6 @@
     });
 
     const computerSign = m.signs[Math.floor(Math.random() * m.signs.length)];
-
-    // Identify the batter's sign.
     const battingSign = m.userBatting ? userSign : computerSign;
     const bowlingSign = m.userBatting ? computerSign : userSign;
 
@@ -176,12 +159,8 @@
 
     if (!out) {
       points = battingSign.points;
-
-      if (m.userBatting) {
-        m.userScore += points;
-      } else {
-        m.computerScore += points;
-      }
+      if (m.userBatting) m.userScore += points;
+      else m.computerScore += points;
     }
 
     const batterName = m.userBatting ? 'You' : 'Computer';
@@ -190,7 +169,6 @@
       : `${batterName} +${points}`;
 
     if (out) $('arena').classList.add('out');
-
     if (navigator.vibrate) navigator.vibrate(out ? [120, 60, 120] : 40);
 
     renderAIGame();
@@ -223,7 +201,6 @@
 
     m.ball++;
     $('status').textContent = 'Choose your next sign!';
-
     renderAIGame();
     busy = false;
   }
@@ -260,7 +237,7 @@
     }
   }
 
-  // ---------- Live connection ----------
+  // ---------- LIVE CONNECTION ----------
   function enter(row) {
     aiMode = false;
     aiMatch = null;
@@ -283,7 +260,7 @@
   }
 
   function leaveRoom() {
-    if (channel) db.removeChannel(channel);
+    if (channel && db) db.removeChannel(channel);
     clearInterval(poll);
     channel = poll = null;
   }
@@ -295,7 +272,7 @@
     if (data && match && match.id === id) apply(data);
   }
 
-  // ---------- Online game ----------
+  // ---------- ONLINE 1v1 ----------
   function apply(row) {
     if (match && (row.id !== match.id || row.version <= match.version)) return;
 
@@ -460,9 +437,7 @@
 
       try {
         const row = await rpc('submit_pick', {
-          p_match: id,
-          p_sign: sign,
-          p_ball: ball
+          p_match: id, p_sign: sign, p_ball: ball
         });
 
         if (match && match.id === id) apply(row);
@@ -523,7 +498,7 @@
     show('home');
   }
 
-  // ---------- Buttons ----------
+  // ---------- BUTTONS ----------
   $('aiBtn').onclick = () => action(startAI);
 
   $('createBtn').onclick = () => action(async () =>
@@ -533,14 +508,12 @@
     const code = $('code').value.trim().toUpperCase();
     if (code.length !== 6) throw new Error('Room codes have 6 characters');
     enter(await rpc('join_match', {
-      p_code: code,
-      p_name: playerName()
+      p_code: code, p_name: playerName()
     }));
   });
 
   $('shareBtn').onclick = async () => {
     const url = `${location.origin}${location.pathname}?room=${match.code}`;
-
     try {
       if (navigator.share) {
         await navigator.share({
@@ -585,7 +558,7 @@
     if (!document.hidden && !aiMode) refresh();
   });
 
-  // ---------- Start ----------
+  // ---------- START ----------
   async function start() {
     if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
       return show('setup');
@@ -610,6 +583,17 @@
       }
 
       uid = session.user.id;
+
+      // Share the existing Supabase connection with team.js.
+      window.HANDWARS = {
+        db: db,
+        get uid() {
+          return uid;
+        }
+      };
+
+      window.dispatchEvent(new Event('handwars:ready'));
+
       $('name').value = store.get('hw_name') || '';
 
       const room = new URLSearchParams(location.search).get('room');
